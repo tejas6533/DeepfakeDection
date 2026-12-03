@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Upload Media | DeepFakeDetect</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<!-- HEADER -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold fs-4" href="/">
+            DeepFake<span class="text-info">Detect</span>
+        </a>
+
+        <a href="/" class="btn btn-outline-light">Back to Home</a>
+    </div>
+</nav>
+
+<!-- UPLOAD SECTION -->
+<div class="container py-5">
+
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">Upload Your Media</h1>
+        <p class="text-muted">
+            Upload an image or video to analyze possible deepfake manipulation.
+        </p>
+    </div>
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-7">
+
+            <div class="card border-0 shadow p-4">
+
+                <form method="POST" action="/upload/" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">
+                            Select Media Type
+                        </label>
+
+                        <select class="form-select" id="mediaType" required>
+                            <option value="">Choose media type</option>
+                            <option value="image">Image</option>
+                            <option value="video">Video</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">
+                            Choose Image or Video
+                        </label>
+
+                        <input
+                            type="file"
+                            name="media"
+                            id="mediaFile"
+                            class="form-control"
+                            accept="image/*,video/*"
+                            required
+                        >
+
+                        <small class="text-muted">
+                            Supported formats: JPG, PNG, JPEG, MP4, AVI
+                        </small>
+                    </div>
+
+                    <div class="text-center mb-4">
+                        <div id="preview"></div>
+                    </div>
+
+                    <button type="submit" class="btn btn-info w-100 fw-bold py-2">
+                        Analyze Media
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="alert alert-info mt-4">
+                <strong>Note:</strong> The actual Real/Fake prediction will be
+                available after connecting the trained AI model.
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="bg-dark text-white text-center py-3 mt-5">
+    <p class="mb-0">
+        © 2025 DeepFakeDetect. All Rights Reserved.
+    </p>
+</footer>
+
+<script>
+    const mediaType = document.getElementById("mediaType");
+    const mediaFile = document.getElementById("mediaFile");
+    const preview = document.getElementById("preview");
+
+    mediaType.addEventListener("change", function () {
+        if (this.value === "image") {
+            mediaFile.accept = "image/*";
+        } else if (this.value === "video") {
+            mediaFile.accept = "video/*";
+        } else {
+            mediaFile.accept = "image/*,video/*";
+        }
+
+        mediaFile.value = "";
+        preview.innerHTML = "";
+    });
+
+    mediaFile.addEventListener("change", function () {
+        preview.innerHTML = "";
+
+        const file = this.files[0];
+
+        if (!file) return;
+
+        if (mediaType.value === "image" && !file.type.startsWith("image/")) {
+            alert("Please select an image.");
+            this.value = "";
+            return;
+        }
+
+        if (mediaType.value === "video" && !file.type.startsWith("video/")) {
+            alert("Please select a video.");
+            this.value = "";
+            return;
+        }
+
+        const url = URL.createObjectURL(file);
+
+        if (file.type.startsWith("image/")) {
+            const img = document.createElement("img");
+            img.src = url;
+            img.className = "img-fluid rounded";
+            img.style.maxHeight = "250px";
+            preview.appendChild(img);
+        } else if (file.type.startsWith("video/")) {
+            const video = document.createElement("video");
+            video.src = url;
+            video.controls = true;
+            video.className = "img-fluid rounded";
+            video.style.maxHeight = "250px";
+            preview.appendChild(video);
+        }
+    });
+</script>
+
+</body>
+</html>

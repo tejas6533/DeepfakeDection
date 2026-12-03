@@ -1,0 +1,473 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Deepfake Detection System</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f5f7fb;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #101827, #123b63, #087eaa);
+        }
+
+        .feature-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-radius: 15px;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.12) !important;
+        }
+
+        .feature-icon {
+            width: 75px;
+            height: 75px;
+            background: #e8f7ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: auto;
+            font-size: 35px;
+        }
+
+        .section-title {
+            color: #142b45;
+        }
+
+        .step-number {
+            width: 55px;
+            height: 55px;
+            background: #0dcaf0;
+            color: #102334;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 20px;
+            margin: auto;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #123b63, #087eaa);
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark py-3">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold fs-4" href="/">
+            DeepFake<span class="text-info">Detect</span>
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="/">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#about">About</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#features">Features</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#how-it-works">How It Works</a>
+                </li>
+
+                <li class="nav-item ms-lg-3">
+                    <a href="/upload/" class="btn btn-info text-dark fw-semibold">
+                        Get Started
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+<!-- HERO SECTION -->
+<section class="hero text-white py-5">
+    <div class="container py-5 text-center">
+
+        <span class="badge bg-info text-dark mb-3 p-2">
+            🤖 AI Powered Image Analysis
+        </span>
+
+        <h1 class="display-4 fw-bold">
+            Detect Fake Images Using AI
+        </h1>
+
+        <p class="lead text-light mt-3 mx-auto"
+           style="max-width: 750px;">
+            Analyze images using deep learning technology.
+            Identify potentially manipulated content and
+            visualize AI predictions using heatmap analysis.
+        </p>
+
+        <a href="/upload/" class="btn btn-info btn-lg mt-3 fw-semibold">
+            🖼️ Analyze Your Image
+        </a>
+
+        <p class="small text-light mt-3">
+            Upload an image and explore its AI analysis report.
+        </p>
+
+    </div>
+</section>
+
+
+<!-- ABOUT SECTION -->
+<section id="about" class="py-5">
+    <div class="container text-center">
+
+        <h2 class="fw-bold section-title mb-3">
+            About Our Project
+        </h2>
+
+        <p class="text-muted mx-auto" style="max-width: 800px;">
+            DeepFakeDetect is an AI-based image detection system
+            developed using Python, Django and deep learning.
+            It uses the EfficientNet-B0 model to classify uploaded
+            images as Real or Fake. The system also generates
+            Grad-CAM heatmaps to visualize the image regions
+            that influenced the model's prediction.
+        </p>
+
+    </div>
+</section>
+
+
+<!-- FEATURES SECTION -->
+<section id="features" class="py-5 bg-white">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h2 class="fw-bold section-title">Our Smart Features</h2>
+            <p class="text-muted">
+                Explore the intelligent capabilities of DeepFakeDetect
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- FEATURE 1 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card feature-card border-0 shadow-sm h-100 text-center p-4">
+
+                    <div class="feature-icon mb-3">🧠</div>
+
+                    <h5 class="fw-bold">AI Image Detection</h5>
+
+                    <p class="text-muted mb-0">
+                        Analyze uploaded images using the
+                        EfficientNet-B0 deep learning model
+                        to predict Real or Fake.
+                    </p>
+
+                </div>
+            </div>
+
+            <!-- FEATURE 2 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card feature-card border-0 shadow-sm h-100 text-center p-4">
+
+                    <div class="feature-icon mb-3">🔥</div>
+
+                    <h5 class="fw-bold">Grad-CAM Heatmap</h5>
+
+                    <p class="text-muted mb-0">
+                        Visualize which regions of an image
+                        influenced the AI model's prediction
+                        through heatmap technology.
+                    </p>
+
+                </div>
+            </div>
+
+            <!-- FEATURE 3 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card feature-card border-0 shadow-sm h-100 text-center p-4">
+
+                    <div class="feature-icon mb-3">📊</div>
+
+                    <h5 class="fw-bold">Confidence Analysis</h5>
+
+                    <p class="text-muted mb-0">
+                        View the model's predicted class probability
+                        and understand how confident the model
+                        is about its prediction.
+                    </p>
+
+                </div>
+            </div>
+
+            <!-- FEATURE 4 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card feature-card border-0 shadow-sm h-100 text-center p-4">
+
+                    <div class="feature-icon mb-3">🔍</div>
+
+                    <h5 class="fw-bold">Visual Image Analysis</h5>
+
+                    <p class="text-muted mb-0">
+                        View the original uploaded image alongside
+                        its AI-generated heatmap for visual comparison.
+                    </p>
+
+                </div>
+            </div>
+
+            <!-- FEATURE 5 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card feature-card border-0 shadow-sm h-100 text-center p-4">
+
+                    <div class="feature-icon mb-3">📋</div>
+
+                    <h5 class="fw-bold">AI Analysis Report</h5>
+
+                    <p class="text-muted mb-0">
+                        Get a detailed report containing the
+                        prediction, confidence information
+                        and heatmap explanation.
+                    </p>
+
+                </div>
+            </div>
+
+            <!-- FEATURE 6 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card feature-card border-0 shadow-sm h-100 text-center p-4">
+
+                    <div class="feature-icon mb-3">⚡</div>
+
+                    <h5 class="fw-bold">Instant Image Processing</h5>
+
+                    <p class="text-muted mb-0">
+                        Upload an image and receive an AI prediction
+                        and visual analysis through one simple process.
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works" class="py-5">
+    <div class="container text-center">
+
+        <h2 class="fw-bold section-title mb-3">
+            How It Works
+        </h2>
+
+        <p class="text-muted mb-5">
+            Three simple steps to analyze your image
+        </p>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <div class="step-number">01</div>
+
+                <h5 class="fw-bold mt-3">Upload Image</h5>
+
+                <p class="text-muted">
+                    Select and upload an image from your device.
+                </p>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="step-number">02</div>
+
+                <h5 class="fw-bold mt-3">AI Processing</h5>
+
+                <p class="text-muted">
+                    The EfficientNet-B0 model analyzes
+                    the uploaded image.
+                </p>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="step-number">03</div>
+
+                <h5 class="fw-bold mt-3">View AI Report</h5>
+
+                <p class="text-muted">
+                    View the prediction, confidence score
+                    and Grad-CAM heatmap.
+                </p>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- CALL TO ACTION -->
+<section class="cta-section text-white py-5">
+    <div class="container text-center py-4">
+
+        <h2 class="fw-bold">
+            Curious Whether Your Image Is Real or Fake?
+        </h2>
+
+        <p class="lead mt-3">
+            Try our AI-powered image analysis system.
+        </p>
+
+        <a href="/upload/" class="btn btn-info btn-lg fw-semibold mt-3">
+            Start Image Analysis
+        </a>
+
+    </div>
+</section>
+
+ 
+<!-- WELCOME POPUP -->
+<div class="modal fade" id="welcomeModal" tabindex="-1"
+     aria-labelledby="welcomeTitle" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content text-center border-0 shadow rounded-4">
+
+            <div class="modal-body p-5">
+
+                <div class="display-3 mb-3">👋</div>
+
+                <h2 class="fw-bold text-primary" id="welcomeTitle">
+                    Welcome!
+                </h2>
+
+                <h5 class="fw-semibold mt-2">
+                    Welcome to DeepFakeDetect
+                </h5>
+
+                <p class="text-muted mt-3 mb-4">
+                    Discover the power of AI image detection.
+                    Analyze your images and explore intelligent
+                    heatmap technology.
+                </p>
+
+                <button type="button"
+                        class="btn btn-info fw-semibold px-4"
+                        data-bs-dismiss="modal">
+                    Let's Get Started
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="bg-dark text-white pt-4 pb-3">
+    <div class="container">
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+
+                <h4 class="fw-bold">
+                    DeepFake<span class="text-info">Detect</span>
+                </h4>
+
+                <p class="text-secondary">
+                    An AI-powered image analysis system
+                    using deep learning and Grad-CAM technology.
+                </p>
+
+            </div>
+
+            <div class="col-md-3 mb-3">
+
+                <h6 class="fw-bold">Quick Links</h6>
+
+                <a href="/" class="d-block text-secondary text-decoration-none mb-2">Home</a>
+
+                <a href="#about" class="d-block text-secondary text-decoration-none mb-2">About</a>
+
+                <a href="#features" class="d-block text-secondary text-decoration-none mb-2">Features</a>
+
+            </div>
+
+            <div class="col-md-3 mb-3">
+
+                <h6 class="fw-bold">Project</h6>
+
+                <p class="text-secondary">
+                    Deepfake Detection System
+                </p>
+
+                <a href="/upload/" class="text-info text-decoration-none">
+                    Try Image Detection
+                </a>
+
+            </div>
+
+        </div>
+
+        <hr class="border-secondary">
+
+        <div class="text-center text-secondary">
+            <small>© 2025 DeepFakeDetect. All Rights Reserved.</small>
+        </div>
+
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        var welcomeElement = document.getElementById("welcomeModal");
+
+        var welcomePopup = new bootstrap.Modal(welcomeElement);
+
+        welcomePopup.show();
+
+        // Automatically close after 5 seconds
+        setTimeout(function () {
+            welcomePopup.hide();
+        }, 5000);
+
+    });
+</script>
+</body>
+</html>
