@@ -2,9 +2,7 @@
 
 An AI-powered deepfake image detection web application built with Django and PyTorch. It classifies uploaded images as **Fake** or **Real**, displays a confidence score, and generates a Grad-CAM heatmap to highlight regions that influenced the prediction.
 
-## Live Demo
 
-https://deepfakedection.onrender.com/
 
 ## Features
 
