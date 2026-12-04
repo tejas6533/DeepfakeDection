@@ -189,13 +189,20 @@
 
     <!-- Buttons -->
     <div class="text-center mt-4">
-        <a href="/upload/" class="btn btn-primary px-4 me-2">
+
+        <a href="{% url 'download_report' %}?filename={{ filename|urlencode }}"
+           class="btn btn-danger px-4 me-2 mb-2">
+            Download PDF Report
+        </a>
+
+        <a href="/upload/" class="btn btn-primary px-4 me-2 mb-2">
             Upload Another Image
         </a>
 
-        <a href="/" class="btn btn-outline-dark px-4">
+        <a href="/" class="btn btn-outline-dark px-4 mb-2">
             Back to Home
         </a>
+
     </div>
 
 </div>
