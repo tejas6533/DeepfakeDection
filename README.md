@@ -201,3 +201,13 @@ python manage.py migrate
 ## License
 
 No license is currently specified in this repository. All rights remain with the repository owner until a license is added.
+
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/e727b17e-a612-40ea-bdcd-5fd5200564ff" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/015ff924-8a8a-4412-ba6a-3ec470816f35" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/6f6ccd2a-4614-4c73-a0f1-950a5ddcdf53" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/2c73f226-d9c1-495d-93cc-ecef4ef92fa0" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/a9f675b3-2055-493c-adc1-08ae2c45c1db" />
+
+
+
