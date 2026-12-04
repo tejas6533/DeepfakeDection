@@ -1,16 +1,25 @@
 
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
 import cv2
 import numpy as np
-import torch.nn.functional as F
 
 from torchvision import models, transforms
 from PIL import Image
 from pathlib import Path
+import gc
 
-# Select device
-device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+# Use CPU on Render to avoid GPU-related issues
+device = torch.device("cpu")
+
+# Limit CPU threads to reduce resource usage
+torch.set_num_threads(1)
+
+try:
+    torch.set_num_interop_threads(1)
+except RuntimeError:
+    pass
 
 # Load EfficientNet-B0
 model = models.efficientnet_b0(weights=None)
@@ -19,16 +28,24 @@ model.classifier[1] = nn.Linear(
     model.classifier[1].in_features, 2
 )
 
-# Load trained weights
+# Load trained model
 BASE_DIR = Path(__file__).resolve().parent.parent
 MODEL_PATH = BASE_DIR / "deepfake_model.pth"
 
-model.load_state_dict(
-    torch.load(MODEL_PATH, map_location=device)
+if not MODEL_PATH.exists():
+    raise FileNotFoundError("deepfake_model.pth not found")
+
+state_dict = torch.load(
+    MODEL_PATH,
+    map_location="cpu",
+    weights_only=True
 )
 
-model = model.to(device)
+model.load_state_dict(state_dict)
 model.eval()
+
+del state_dict
+gc.collect()
 
 # Image transformation
 transform = transforms.Compose([
@@ -40,16 +57,26 @@ transform = transforms.Compose([
     )
 ])
 
+
+def load_image(image_path):
+    image = Image.open(image_path).convert("RGB")
+
+    # Reduce very large images before processing
+    image.thumbnail((1600, 1600))
+
+    return image
+
+
 # Predict image
 def predict_image(image_path):
 
-    image = Image.open(image_path).convert("RGB")
+    image = load_image(image_path)
 
-    image = transform(image).unsqueeze(0).to(device)
+    input_tensor = transform(image).unsqueeze(0)
 
-    with torch.no_grad():
+    with torch.inference_mode():
 
-        output = model(image)
+        output = model(input_tensor)
 
         probabilities = torch.softmax(output, dim=1)
 
@@ -58,23 +85,26 @@ def predict_image(image_path):
     classes = ["Fake", "Real"]
 
     result = classes[predicted.item()]
-
     confidence = confidence.item() * 100
+
+    del image, input_tensor, output, probabilities
+    gc.collect()
 
     return result, round(confidence, 2)
 
+
+# Generate Grad-CAM heatmap
 def generate_heatmap(image_path, output_path):
 
-    image = Image.open(image_path).convert("RGB")
-
+    image = load_image(image_path)
     original_image = image.resize((224, 224))
 
-    input_tensor = transform(image).unsqueeze(0).to(device)
+    input_tensor = transform(image).unsqueeze(0)
 
     activations = []
     gradients = []
 
-    def forward_hook(module, input, output):
+    def forward_hook(module, inputs, output):
         activations.append(output)
 
         output.register_hook(
@@ -82,59 +112,71 @@ def generate_heatmap(image_path, output_path):
         )
 
     layer = model.features[-1]
-
     hook = layer.register_forward_hook(forward_hook)
 
-    model.zero_grad()
+    try:
+        model.zero_grad(set_to_none=True)
 
-    output = model(input_tensor)
+        output = model(input_tensor)
 
-    predicted = output.argmax(dim=1).item()
+        predicted = output.argmax(dim=1).item()
 
-    output[0, predicted].backward()
+        output[0, predicted].backward()
 
-    hook.remove()
+        activation = activations[0]
+        gradient = gradients[0]
 
-    activation = activations[0]
-    gradient = gradients[0]
+        weights = gradient.mean(
+            dim=(2, 3), keepdim=True
+        )
 
-    weights = gradient.mean(dim=(2, 3), keepdim=True)
+        cam = (weights * activation).sum(
+            dim=1, keepdim=True
+        )
 
-    cam = (weights * activation).sum(dim=1, keepdim=True)
+        cam = F.relu(cam)
 
-    cam = F.relu(cam)
+        cam = F.interpolate(
+            cam,
+            size=(224, 224),
+            mode="bilinear",
+            align_corners=False
+        )
 
-    cam = F.interpolate(
-        cam,
-        size=(224, 224),
-        mode="bilinear",
-        align_corners=False
-    )
+        cam = cam.squeeze().detach().cpu().numpy()
 
-    cam = cam.squeeze().detach().cpu().numpy()
+        cam = cam - cam.min()
+        cam = cam / (cam.max() + 1e-8)
 
-    cam = cam - cam.min()
+        heatmap = np.uint8(255 * cam)
 
-    cam = cam / (cam.max() + 1e-8)
+        heatmap = cv2.applyColorMap(
+            heatmap,
+            cv2.COLORMAP_JET
+        )
 
-    heatmap = np.uint8(255 * cam)
+        original = cv2.cvtColor(
+            np.array(original_image),
+            cv2.COLOR_RGB2BGR
+        )
 
-    heatmap = cv2.applyColorMap(
-        heatmap,
-        cv2.COLORMAP_JET
-    )
+        result = cv2.addWeighted(
+            original, 0.6,
+            heatmap, 0.4,
+            0
+        )
 
-    original = cv2.cvtColor(
-        np.array(original_image),
-        cv2.COLOR_RGB2BGR
-    )
+        success = cv2.imwrite(output_path, result)
 
-    result = cv2.addWeighted(
-        original, 0.6,
-        heatmap, 0.4,
-        0
-    )
+        if not success:
+            raise RuntimeError("Could not save heatmap")
 
-    cv2.imwrite(output_path, result)
+        return output_path
 
-    return output_path
+    finally:
+        hook.remove()
+
+        model.zero_grad(set_to_none=True)
+
+        del input_tensor
+        gc.collect()
