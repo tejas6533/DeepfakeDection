@@ -2,7 +2,7 @@
 from django.shortcuts import render
 from django.core.files.storage import FileSystemStorage
 
-from .ml_model import predict_image
+from .ml_model import predict_image, generate_heatmap
 
 
 def home(request):
@@ -20,7 +20,6 @@ def upload(request):
                 'error': 'Please upload an image file.'
             })
 
-        # Limit upload size to 5 MB
         if media.size > 5 * 1024 * 1024:
             return render(request, 'detector/upload.html', {
                 'error': 'Image size must be less than 5 MB.'
@@ -28,20 +27,28 @@ def upload(request):
 
         fs = FileSystemStorage()
 
-        # Save uploaded image
         filename = fs.save(media.name, media)
 
         file_url = fs.url(filename)
         image_path = fs.path(filename)
 
-        # AI prediction only (Grad-CAM temporarily disabled)
+        # AI prediction
         prediction, confidence = predict_image(image_path)
+
+        # Generate Grad-CAM heatmap
+        heatmap_filename = 'heatmap_' + filename
+        heatmap_path = fs.path(heatmap_filename)
+
+        generate_heatmap(image_path, heatmap_path)
+
+        heatmap_url = fs.url(heatmap_filename)
 
         return render(request, 'detector/result.html', {
             'file_url': file_url,
             'filename': filename,
             'prediction': prediction,
-            'confidence': confidence
+            'confidence': confidence,
+            'heatmap_url': heatmap_url
         })
 
     return render(request, 'detector/upload.html')
